@@ -13,11 +13,16 @@ When a user requests to deploy a token paired with a stock token using a buyback
 
 1. **Deploy Dedicated Vault**
    - Always call `newVault(bnkrAddress, stockTokenAddress, ecoWethPoolAddress, vaultOwner)` on `BNKRBStockVaultFactory` (`0xa28F6de524644Ca315b3455c0e60b367271E6b20`).
+   - Parameters for `newVault`:
+     - `bnkr`: `0x178E54df3D091EE4D0B2534742eF9e3692b76526`
+     - `stockToken`: Address of the target stock token (e.g. GME: `0x1b0E319c6A659F002271B69dB8A7df2F911c153E`, NVDA: `0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC`)
+     - `ecoWethPool`: `0x52e65B17fB6E5BA00Ed806f37Afcd2DaA50271Ca`
+     - `vaultOwner`: Deployer's wallet address
    - This creates a new dedicated `BeaconProxy` vault (`BNKRStockBuybackVault`) specifically for this launch.
 
 2. **Deploy Tax Token with Vault as Fee Recipient**
    - Deploy the new ERC-20 tax token (e.g. via Doppler multicurve) on Robinhood Chain with:
-     - `pairedStock`: Target stock token (e.g. `NVDA`)
+     - `pairedStock`: Target stock token (e.g. `NVDA` or `GME`)
      - `rewardOwnerAddress`: `vaultAddress` (the newly deployed dedicated vault proxy address from Step 1)
    - 95% of trading fee allocation is automatically assigned to the dedicated buyback vault.
 
@@ -34,6 +39,7 @@ When a user requests to deploy a token paired with a stock token using a buyback
 - **Factory Contract (`BNKRBStockVaultFactory`)**: `0xa28F6de524644Ca315b3455c0e60b367271E6b20`
 - **Upgradeable Beacon**: `0x62BDdDDDAa1BFf0315fAc5a0Df82049a1F6b77a6`
 - **$BNKR Token**: `0x178E54df3D091EE4D0B2534742eF9e3692b76526`
+- **ECO / WETH Pool (`ecoWethPool`)**: `0x52e65B17fB6E5BA00Ed806f37Afcd2DaA50271Ca`
 - **Doppler Hook Initializer**: `0x4e3468951D49f2EEa976eD0D6e75fFCb44a9a544`
 
 ## Contract Interface Summary
